@@ -1,3 +1,74 @@
+const maindivs = document.querySelector('#mainmenu');
+const buttons = document.querySelectorAll('button');
+playComputer();
+
+buttons.forEach((btn)=>{
+    btn.addEventListener('mouseover', (e)=>{
+        e.target.style.background = 'gold';
+    })
+    btn.addEventListener('mouseout', (e)=>{
+        e.target.style.background = 'white';
+    })
+})
+var computerCounter=0, playerCounter =0;
+
+buttons.forEach((btn)=>{
+    btn.addEventListener('click', ()=>{
+        while(computerCounter!=5 || playerCounter!=5){
+        var selectedChoice = btn.innerText;
+        playround(selectedChoice,playComputer());
+        }
+
+    });
+    
+})
+
+function playComputer(){
+    const choice = ['Rock','Paper','Scissors'];
+    var random = Math.floor(Math.random()*100);
+    while(random>2){
+        random = Math.floor(Math.random()*100);
+    }
+        var selected = choice[random];
+        return selected;
+    }
+
+function playround(playerChoice, computerChoice){
+    if(playerChoice == 'Rock'){
+        if(computerChoice == 'Rock')
+         return;
+        else if(computerChoice == 'Paper')
+         computerCounter++;
+        else if(computerChoice == 'Scissors')
+         playerCounter++;
+    }
+    if(playerChoice == 'Paper'){
+        if(computerChoice == 'Rock')
+         playerchoice++;
+        else if(computerChoice == 'Paper')
+         return;
+        else if(computerChoice == 'Scissors')
+         computerCounter++;
+    }
+    if(playerChoice== 'Scissors'){
+        if(computerChoice == 'Rock')
+         computerCounter++;
+        else if(computerChoice == 'Paper')
+         playerCounter++;
+        else if(computerChoice == 'Scissors')
+         return;
+    }
+    console.log(computerCounter);
+    console.log(playerCounter);
+}
+
+
+
+
+
+
+
+/*
 let computerChoice;
 function getComputerChoice(){
     const choice = ["rock", "paper", "scissors"];
@@ -74,3 +145,4 @@ function game(){
     }
 
 game();
+*/
