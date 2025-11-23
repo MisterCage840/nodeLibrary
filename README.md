@@ -1,2 +1,0 @@
-# DrumKit
-Basic drum kit
